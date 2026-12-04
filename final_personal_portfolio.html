@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Rey Elicana — Aspiring Junior Software Engineer</title>
+  <meta name="description" content="Personal portfolio of John Rey Elicana, 3rd Year BS Information Technology student at Filamer Christian University building computer-vision tools and database-driven web systems." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            coral: {
+              400: '#FF7A7E',
+              500: '#FF5A5F',
+              600: '#E13D42',
+            },
+            indigo: {
+              400: '#818CF8',
+              500: '#6366F1',
+              600: '#4F46E5',
+            },
+            cyan: {
+              400: '#22D3EE',
+              500: '#06B6D4',
+              600: '#0891B2',
+            },
+            amber: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+            },
+            offwhite: '#FAF9F6',
+            obsidian: '#0B0D13',
+            carddark: '#141722',
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 3s infinite',
+            'blob': 'blob 11s infinite',
+            'marquee': 'marquee 30s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1.5deg)' },
+            },
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(25px, -35px) scale(1.08)' },
+              '66%': { transform: 'translate(-20px, 15px) scale(0.94)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Micro-Interactions & Print Resume Stylesheet -->
+  <style>
+    .bg-grid-pattern {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 70, 229, 0.06) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+    .bento-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Clean 1-Page Print Stylesheet for Resume PDF Export */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-resume-area,
+      #printable-resume-area * {
+        visibility: visible;
+      }
+      #printable-resume-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('jre-portfolio-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+
+<body class="bg-offwhite text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-coral-500 selection:text-white overflow-x-hidden transition-colors duration-300 bg-grid-pattern">
+
+  <!-- Ambient Animated Mesh Gradient Orbs -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-coral-400/20 dark:bg-coral-500/15 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/4 -right-24 w-96 h-96 bg-indigo-500/20 dark:bg-indigo-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-cyan-400/20 dark:bg-cyan-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-amber-400/20 dark:bg-amber-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 6s;"></div>
+  </div>
+
+  <!-- =====================================================================
+       1. FLOATING PILL NAVBAR + RESPONSIVE MOBILE MENU
+       ===================================================================== -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6 no-print">
+    <div class="max-w-5xl mx-auto rounded-2xl bg-white/85 dark:bg-carddark/85 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-900/5 px-4 sm:px-6">
+      <div class="h-14 flex items-center justify-between">
+        <!-- Brand / Name -->
+        <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-coral-500 to-cyan-400 p-[2px] shadow-sm group-hover:rotate-6 transition-transform">
+            <span class="w-full h-full rounded-[10px] bg-white dark:bg-obsidian flex items-center justify-center font-display font-bold text-xs text-slate-900 dark:text-white">
+              JRE
+            </span>
+          </span>
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight">
+            John Rey Elicana
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+          <a href="#about" class="px-3 py-1.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            About
+          </a>
+          <a href="#projects" class="px-3 py-1.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-coral-500 transition-colors">
+            Projects
+          </a>
+          <a href="#skills" class="px-3 py-1.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-cyan-500 transition-colors">
+            Skills
+          </a>
+          <a href="#documents" class="px-3 py-1.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-amber-500 transition-colors">
+            Resume &amp; Docs
+          </a>
+          <a href="#contact" class="ml-1.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-coral-500 transition-colors shadow-sm">
+            <span>Contact</span>
+            <span>&rarr;</span>
+          </a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-offwhite dark:bg-obsidian text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-all"
+          >
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-offwhite dark:bg-obsidian text-slate-700 dark:text-slate-200"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+        <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+        <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Skills Matrix</a>
+        <a href="#documents" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Resume &amp; Docs</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- =====================================================================
+         2. ENERGETIC HERO SECTION WITH FLOATING SKILL BADGES
+         ===================================================================== -->
+    <section id="hero" class="relative pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Column: Bold Headline, Bio & CTAs -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-carddark border border-emerald-200 dark:border-emerald-500/30 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+              Open to internships &amp; OJT
+            </span>
+          </div>
+
+          <!-- Bold Kinetic Headline -->
+          <div class="space-y-2">
+            <p class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+              Aspiring Junior Software Engineer
+            </p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
+              Hi, I&rsquo;m <span class="bg-gradient-to-r from-indigo-600 via-coral-500 to-cyan-500 bg-clip-text text-transparent">John Rey Elicana</span>.
+            </h1>
+          </div>
+
+          <!-- Authentic Bio -->
+          <p class="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            I build practical software, from <strong class="font-semibold text-slate-900 dark:text-white">computer-vision tools</strong> to <strong class="font-semibold text-slate-900 dark:text-white">database-driven web systems</strong>, that solves real problems for schools and small businesses.
+          </p>
+
+          <!-- Interactive Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="#projects"
+              class="group inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-coral-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-coral-500/25 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+            >
+              <span>View Projects</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#documents"
+              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-carddark border-2 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm hover:border-cyan-500 dark:hover:border-cyan-400 hover:-translate-y-0.5 transition-all shadow-sm"
+            >
+              <span>📄</span>
+              <span>Resume &amp; Docs</span>
+            </a>
+
+            <button
+              id="hero-accent-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-amber-400/20 text-amber-800 dark:text-amber-300 border border-amber-400/40 font-mono text-xs font-bold hover:bg-amber-400/30 transition-all"
+              title="Cycle focus highlight"
+            >
+              <span id="accent-emoji">👁️</span>
+              <span id="accent-label">Focus: Computer Vision</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Stylized Avatar Frame & Floating Skill Badges -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+            <!-- Rotating Gradient Backplate -->
+            <div class="absolute inset-0 rounded-[2.25rem] bg-gradient-to-tr from-indigo-600 via-coral-500 to-cyan-400 rotate-6 opacity-90"></div>
+            
+            <!-- Stylized Portrait Frame (Drop in ./portrait.jpg anytime; defaults to crisp gradient initials fallback) -->
+            <div class="relative w-full h-full rounded-[2.25rem] overflow-hidden border-4 border-white dark:border-carddark bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 shadow-2xl flex items-center justify-center">
+              <!-- Stylized Initials Fallback -->
+              <div id="avatar-fallback" class="flex flex-col items-center justify-center text-white select-none">
+                <div class="w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center font-display text-4xl font-bold tracking-tight shadow-inner mb-3">
+                  JRE
+                </div>
+                <span class="font-mono text-xs text-cyan-300 tracking-wider uppercase">BSIT &bull; 3rd Year</span>
+              </div>
+
+              <!-- Optional Local Photo Overlay (Automatically reveals if ./portrait.jpg exists) -->
+              <img
+                src="./portrait.jpg"
+                alt="John Rey Elicana"
+                onload="document.getElementById('avatar-fallback').style.display='none'; this.style.display='block';"
+                onerror="this.style.display='none';"
+                style="display:none;"
+                class="w-full h-full object-cover"
+              />
+
+              <!-- Bottom Glass Tag inside Frame -->
+              <div class="absolute bottom-3 inset-x-3 rounded-2xl bg-white/95 dark:bg-obsidian/90 backdrop-blur-md px-4 py-2.5 border border-white/40 dark:border-slate-700/60 flex items-center justify-between shadow-md">
+                <div>
+                  <p class="text-xs font-bold text-slate-900 dark:text-white">John Rey Elicana</p>
+                  <p class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400">Filamer Christian University</p>
+                </div>
+                <span class="text-lg">💻</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. ABOUT ME, STATS & EDUCATION BENTO GRID
+         ===================================================================== -->
+    <section id="about" class="py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold mb-2">
+            01 // ABOUT &amp; BACKGROUND
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+            Turning ideas into working software.
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          Filamer Christian University &bull; BSIT
+        </p>
+      </div>
+
+      <!-- 4-Column Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-5">
+
+        <!-- Bento Tile 1 (Span 2): Authentic About Me -->
+        <div class="bento-card md:col-span-2 rounded-3xl p-6 sm:p-7 bg-white dark:bg-carddark border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-semibold">
+              <span>🎓</span>
+              <span>About Me</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              I&rsquo;m a <strong class="font-semibold text-indigo-600 dark:text-indigo-400">3rd year Bachelor of Science in Information Technology</strong> student at <strong class="font-semibold">Filamer Christian University</strong>. I enjoy turning ideas into working applications and explaining how they work.
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              My coursework and projects cover web development, database management, computer vision, and UI/UX design. I learn fast, work well in teams, and want to apply these skills in a real environment through an internship or OJT.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span>🏛️ Filamer Christian University</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">● Ready for OJT / Internship</span>
+          </div>
+        </div>
+
+        <!-- Bento Tile 2 (Span 2): Education Timeline -->
+        <div class="bento-card md:col-span-2 rounded-3xl p-6 sm:p-7 bg-white dark:bg-carddark border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-coral-500/10 text-coral-600 dark:text-coral-400 text-xs font-mono font-semibold">
+                <span>📚</span>
+                <span>Education</span>
+              </span>
+              <span class="font-mono text-xs text-slate-400">2022 &mdash; Present</span>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- College -->
+              <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian/80 border border-indigo-200/60 dark:border-indigo-500/20">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                      BS Information Technology
+                    </h3>
+                    <p class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">
+                      Filamer Christian University
+                    </p>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-mono text-[11px] font-semibold">
+                    2024 &ndash; Present
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                  Focus: Web Development, Database Management, Computer Vision &amp; UI/UX Design
+                </p>
+              </div>
+
+              <!-- Senior High School -->
+              <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian/80 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                      Senior High School
+                    </h3>
+                    <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
+                      Colegio De La Purisima Conception
+                    </p>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold">
+                    2022 &ndash; 2024
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Stat 1: 3rd Year BSIT -->
+        <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white shadow-lg shadow-indigo-500/20 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-white/15 font-mono text-[11px] font-semibold">YEAR LEVEL</span>
+            <span class="text-xl">🎓</span>
+          </div>
+          <div class="my-3">
+            <p class="font-display text-3xl font-bold tracking-tight">3rd Year</p>
+            <p class="text-xs text-indigo-100 mt-1">BS Information Technology</p>
+          </div>
+        </div>
+
+        <!-- Bento Stat 2: 4 Academic Projects Shipped -->
+        <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-coral-500 to-rose-600 text-white shadow-lg shadow-coral-500/20 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-white/15 font-mono text-[11px] font-semibold">PORTFOLIO</span>
+            <span class="text-xl">🚀</span>
+          </div>
+          <div class="my-3">
+            <p class="font-display text-3xl font-bold tracking-tight">4 Projects</p>
+            <p class="text-xs text-rose-100 mt-1">Academic Projects Shipped</p>
+          </div>
+        </div>
+
+        <!-- Bento Stat 3: 12+ Languages, Libraries & Tools -->
+        <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-cyan-500 to-cyan-700 text-white shadow-lg shadow-cyan-500/20 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-white/15 font-mono text-[11px] font-semibold">TOOLKIT</span>
+            <span class="text-xl">⚡</span>
+          </div>
+          <div class="my-3">
+            <p class="font-display text-3xl font-bold tracking-tight">12+ Tools</p>
+            <p class="text-xs text-cyan-100 mt-1">Languages, Libraries &amp; Tools</p>
+          </div>
+        </div>
+
+        <!-- Bento Stat 4: Pilot Metrics -->
+        <div class="bento-card rounded-3xl p-6 bg-amber-400 text-slate-950 shadow-lg shadow-amber-400/20 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950/10 font-mono text-[11px] font-bold">BENCHMARK</span>
+            <span class="text-xl">⏱️</span>
+          </div>
+          <div class="my-3">
+            <p class="font-display text-3xl font-bold tracking-tight">~3s / 30fps</p>
+            <p class="text-xs font-semibold text-slate-900/80 mt-1">QR Check-In &amp; Live CV Speed</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. PROJECTS & FEATURED WORK (WITH INTERACTIVE MODALS)
+         ===================================================================== -->
+    <section id="projects" class="py-12 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-coral-500/10 text-coral-600 dark:text-coral-400 font-mono text-xs font-semibold mb-2">
+            02 // PROJECTS &amp; ARCHITECTURE
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+            Shipped Software &amp; Projects
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
+          Click any card to inspect architecture &amp; results &rarr;
+        </span>
+      </div>
+
+      <!-- Featured Projects (Top 2 Large Cards) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+        <!-- PROJECT 01: Hand Tracking: Particle Sphere Controller -->
+        <article
+          data-project-id="particle-sphere"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Project 01: Hand Tracking Particle Sphere Controller"
+          class="project-card bento-card group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-carddark border-2 border-slate-200/80 dark:border-slate-800 hover:border-coral-500 dark:hover:border-coral-500 shadow-md hover:shadow-2xl hover:shadow-coral-500/15 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-coral-500"
+        >
+          <div>
+            <!-- Colorful Banner -->
+            <div class="relative h-48 bg-gradient-to-br from-coral-500 via-rose-500 to-indigo-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-md font-mono text-[11px] font-bold tracking-wide">
+                  PROJECT 01 &middot; COMPUTER VISION
+                </span>
+                <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center font-bold group-hover:rotate-45 transition-transform">
+                  &nearr;
+                </span>
+              </div>
+
+              <!-- Live Metrics Strip inside Banner -->
+              <div class="z-10 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-xl bg-white/20 backdrop-blur-md font-mono text-xs font-semibold">
+                  ⚡ ~30 FPS on standard webcam
+                </span>
+                <span class="px-3 py-1 rounded-xl bg-white/20 backdrop-blur-md font-mono text-xs font-semibold">
+                  🖐️ 21 Landmarks tracked/hand
+                </span>
+              </div>
+
+              <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 sm:p-7">
+              <h3 class="font-display text-2xl font-bold mb-2.5 group-hover:text-coral-500 transition-colors">
+                Hand Tracking: Particle Sphere Controller
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                A real-time app that turns hand gestures from a regular webcam into controls for an interactive 3D particle sphere.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Tags + Action Hint -->
+          <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-coral-500/10 text-coral-600 dark:text-coral-400 font-mono text-xs font-semibold">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">OpenCV</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">MediaPipe</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">NumPy</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-coral-500 group-hover:translate-x-1 transition-transform">
+              Inspect Project &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- PROJECT 02: QR Attendance System -->
+        <article
+          data-project-id="qr-attendance"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Project 02: QR Attendance System"
+          class="project-card bento-card group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-carddark border-2 border-slate-200/80 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-400 shadow-md hover:shadow-2xl hover:shadow-cyan-500/15 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-cyan-500"
+        >
+          <div>
+            <!-- Colorful Banner -->
+            <div class="relative h-48 bg-gradient-to-br from-indigo-600 via-cyan-600 to-teal-500 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-md font-mono text-[11px] font-bold tracking-wide">
+                  PROJECT 02 &middot; WEB &amp; DATABASE
+                </span>
+                <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center font-bold group-hover:rotate-45 transition-transform">
+                  &nearr;
+                </span>
+              </div>
+
+              <!-- Live Metrics Strip inside Banner -->
+              <div class="z-10 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-xl bg-white/20 backdrop-blur-md font-mono text-xs font-semibold">
+                  ⏱️ ~3s Average check-in/student
+                </span>
+                <span class="px-3 py-1 rounded-xl bg-white/20 backdrop-blur-md font-mono text-xs font-semibold">
+                  👥 40 Students in pilot test
+                </span>
+              </div>
+
+              <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 sm:p-7">
+              <h3 class="font-display text-2xl font-bold mb-2.5 group-hover:text-cyan-500 transition-colors">
+                QR Attendance System
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                A web system where students check in by scanning a personal QR code, so instructors get accurate, searchable attendance records without paper sheets.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Tags + Action Hint -->
+          <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-mono text-xs font-semibold">PHP</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">MySQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">HTML5 QR Scanner</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform">
+              Inspect Project &rarr;
+            </span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Additional Shipped Academic Projects (Projects 03 & 04) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- PROJECT 03: Face Tracking -->
+        <article
+          data-project-id="face-tracking"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Project 03: Face Tracking"
+          class="project-card bento-card group cursor-pointer rounded-3xl p-6 bg-white dark:bg-carddark border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 shadow-sm hover:shadow-xl flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold">
+                PROJECT 03 &middot; COMPUTER VISION
+              </span>
+              <span class="w-8 h-8 rounded-full bg-slate-100 dark:bg-obsidian flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                &nearr;
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              Face Tracking
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Detects and follows faces in live video as a base for recognition features.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">OpenCV</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">MediaPipe</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">Inspect Project &rarr;</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 04: Inventory Management System -->
+        <article
+          data-project-id="inventory-system"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Project 04: Inventory Management System"
+          class="project-card bento-card group cursor-pointer rounded-3xl p-6 bg-white dark:bg-carddark border border-slate-200/80 dark:border-slate-800 hover:border-amber-500 shadow-sm hover:shadow-xl flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-amber-500"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">
+                PROJECT 04 &middot; WEB &amp; DATABASE
+              </span>
+              <span class="w-8 h-8 rounded-full bg-slate-100 dark:bg-obsidian flex items-center justify-center text-sm group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors">
+                &nearr;
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+              Inventory Management System
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Tracks stock, sales, and suppliers with low-stock alerts for a small business.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">PHP</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">MySQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs text-slate-600 dark:text-slate-300">CRUD</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:translate-x-1 transition-transform">Inspect Project &rarr;</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERACTIVE SKILLS MATRIX (FILTERABLE BY PROFICIENCY & CATEGORY)
+         ===================================================================== -->
+    <section id="skills" class="py-12 sm:py-20">
+      <div class="rounded-3xl bg-white dark:bg-carddark border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 shadow-sm overflow-hidden">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-mono text-xs font-semibold mb-2">
+              03 // SKILLS MATRIX
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              Languages, Frameworks, Databases &amp; Tools
+            </h2>
+          </div>
+
+          <!-- Interactive Proficiency Filter Pills -->
+          <div id="skill-filters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-indigo-600 text-white shadow-sm transition-all">
+              All (14)
+            </button>
+            <button data-filter="Proficient" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-offwhite dark:bg-obsidian text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all">
+              ● Proficient (5)
+            </button>
+            <button data-filter="Familiar" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-offwhite dark:bg-obsidian text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-all">
+              ● Familiar (8)
+            </button>
+            <button data-filter="Learning" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-offwhite dark:bg-obsidian text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition-all">
+              ● Learning (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Structured Skill Category Columns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+
+          <!-- Category 1: Languages -->
+          <div class="rounded-2xl p-5 bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3.5 flex items-center gap-2">
+              <span>&lt;/&gt;</span>
+              <span>Languages</span>
+            </h3>
+            <div class="space-y-2.5">
+              <div data-level="Proficient" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">HTML &amp; CSS</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">Proficient</span>
+              </div>
+              <div data-level="Proficient" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">PHP</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">Proficient</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">JavaScript</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">Python</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+              <div data-level="Learning" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">Java</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-400/25 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">Learning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Frameworks & Libraries -->
+          <div class="rounded-2xl p-5 bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-coral-500 mb-3.5 flex items-center gap-2">
+              <span>🧩</span>
+              <span>Frameworks &amp; Libs</span>
+            </h3>
+            <div class="space-y-2.5">
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">OpenCV</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">MediaPipe</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">Bootstrap</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Databases -->
+          <div class="rounded-2xl p-5 bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3.5 flex items-center gap-2">
+              <span>🗄️</span>
+              <span>Databases</span>
+            </h3>
+            <div class="space-y-2.5">
+              <div data-level="Proficient" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">MySQL</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">Proficient</span>
+              </div>
+              <div data-level="Proficient" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">phpMyAdmin</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">Proficient</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4: Tools -->
+          <div class="rounded-2xl p-5 bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3.5 flex items-center gap-2">
+              <span>🛠️</span>
+              <span>Tools</span>
+            </h3>
+            <div class="space-y-2.5">
+              <div data-level="Proficient" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">VS Code</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">Proficient</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">Git &amp; GitHub</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">Figma</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+              <div data-level="Familiar" class="skill-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-carddark border border-slate-200/60 dark:border-slate-800">
+                <span class="text-xs font-bold">XAMPP</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-bold">Familiar</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Continuous Kinetic Tech Stack Ticker -->
+        <div class="marquee-wrapper relative pt-5 border-t border-slate-100 dark:border-slate-800 overflow-hidden">
+          <div class="flex w-max animate-marquee gap-6 font-mono text-xs text-slate-400 dark:text-slate-500 select-none">
+            <span>✦ HTML &amp; CSS</span>
+            <span>✦ PHP</span>
+            <span>✦ JAVASCRIPT</span>
+            <span>✦ PYTHON</span>
+            <span>✦ JAVA</span>
+            <span>✦ OPENCV</span>
+            <span>✦ MEDIAPIPE</span>
+            <span>✦ BOOTSTRAP</span>
+            <span>✦ MYSQL</span>
+            <span>✦ PHPMYADMIN</span>
+            <span>✦ VS CODE</span>
+            <span>✦ GIT &amp; GITHUB</span>
+            <span>✦ FIGMA</span>
+            <span>✦ XAMPP</span>
+            <!-- Seamless Duplicate -->
+            <span>✦ HTML &amp; CSS</span>
+            <span>✦ PHP</span>
+            <span>✦ JAVASCRIPT</span>
+            <span>✦ PYTHON</span>
+            <span>✦ JAVA</span>
+            <span>✦ OPENCV</span>
+            <span>✦ MEDIAPIPE</span>
+            <span>✦ BOOTSTRAP</span>
+            <span>✦ MYSQL</span>
+            <span>✦ PHPMYADMIN</span>
+            <span>✦ VS CODE</span>
+            <span>✦ GIT &amp; GITHUB</span>
+            <span>✦ FIGMA</span>
+            <span>✦ XAMPP</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. TECHNICAL WRITING & DOCUMENTS (TABBED VIEWER + PRINTABLE RESUME)
+         ===================================================================== -->
+    <section id="documents" class="py-12 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 no-print">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold mb-2">
+            04 // TECHNICAL WRITING &amp; DOCUMENTS
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+            Resume, Cover Letter &amp; SOP Guide
+          </h2>
+        </div>
+      </div>
+
+      <!-- Interactive Document Tabs -->
+      <div class="rounded-3xl bg-white dark:bg-carddark border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <!-- Tab Bar -->
+        <div role="tablist" aria-label="Portfolio Documents" class="flex flex-wrap border-b border-slate-200/80 dark:border-slate-800 bg-offwhite/70 dark:bg-obsidian/60 p-2 gap-2 no-print">
+          <button
+            role="tab"
+            aria-selected="true"
+            data-doc-tab="resume"
+            class="doc-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all"
+          >
+            01. Resume (1-Page)
+          </button>
+          <button
+            role="tab"
+            aria-selected="false"
+            data-doc-tab="cover-letter"
+            class="doc-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-carddark transition-all"
+          >
+            02. Cover Letter
+          </button>
+          <button
+            role="tab"
+            aria-selected="false"
+            data-doc-tab="sop-guide"
+            class="doc-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-carddark transition-all"
+          >
+            03. Developer Guide / SOP
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: RESUME (PRINTABLE AREA) -->
+        <div id="printable-resume-area" data-doc-panel="resume" class="doc-panel p-6 sm:p-10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold">John Rey Elicana</h3>
+              <p class="font-mono text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-semibold mt-1">
+                Aspiring Junior Software Engineer &bull; 3rd Year BS Information Technology
+              </p>
+            </div>
+            <div class="text-xs font-mono text-slate-600 dark:text-slate-300 space-y-1 sm:text-right">
+              <p>elicanajohnrey05@gmail.com</p>
+              <p>github.com/elicanajohnrey05-cloud</p>
+              <p>linkedin.com/in/john-rey-elicana</p>
+            </div>
+          </div>
+
+          <!-- Objective Section -->
+          <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-500/20">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Objective</h4>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              Motivated 3rd year BS Information Technology student at Filamer Christian University seeking a Software Engineering Internship or On-the-Job Training (OJT) position where I can apply my hands-on experience in full-stack web development, database management, and computer vision to build reliable software for real-world users.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Left Column: Education, Technical Skills & Soft Skills -->
+            <div class="space-y-5">
+              <div>
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Education</h4>
+                <div class="space-y-3 text-xs sm:text-sm">
+                  <div>
+                    <p class="font-bold">BS Information Technology</p>
+                    <p class="text-slate-600 dark:text-slate-300">Filamer Christian University</p>
+                    <p class="font-mono text-[11px] text-slate-400">2024 &ndash; Present</p>
+                  </div>
+                  <div>
+                    <p class="font-bold">Senior High School</p>
+                    <p class="text-slate-600 dark:text-slate-300">Colegio De La Purisima Conception</p>
+                    <p class="font-mono text-[11px] text-slate-400">2022 &ndash; 2024</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Technical Skills</h4>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                  <li><strong>Languages:</strong> HTML &amp; CSS, PHP, JavaScript, Python, Java (Learning)</li>
+                  <li><strong>Frameworks &amp; CV:</strong> OpenCV, MediaPipe, NumPy, Bootstrap</li>
+                  <li><strong>Databases:</strong> MySQL, phpMyAdmin, Relational Schema Design</li>
+                  <li><strong>Tools:</strong> VS Code, Git &amp; GitHub, Figma, XAMPP</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Soft Skills</h4>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+                  <li>Clear Technical Communication &amp; Documentation</li>
+                  <li>Analytical Problem-Solving &amp; Debugging</li>
+                  <li>Collaborative Teamwork &amp; Accountability</li>
+                  <li>Fast Learner &amp; Adaptable to New Stacks</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right 2 Columns: Key Projects -->
+            <div class="md:col-span-2 space-y-4">
+              <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Key Academic &amp; Technical Projects</h4>
+
+              <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h5 class="font-display font-bold text-base">Hand Tracking: Particle Sphere Controller</h5>
+                  <span class="font-mono text-[11px] text-coral-500 font-semibold">Python &bull; OpenCV &bull; MediaPipe &bull; NumPy</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Built a real-time computer vision controller tracking 21 hand landmarks per hand at ~30 FPS on a standard webcam to manipulate an interactive 3D particle sphere via pinch, spread, and rotation gestures.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h5 class="font-display font-bold text-base">QR Attendance System</h5>
+                  <span class="font-mono text-[11px] text-cyan-600 dark:text-cyan-400 font-semibold">PHP &bull; MySQL &bull; JS &bull; HTML5 QR</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Engineered a browser-based QR check-in platform tested with 40 students, cutting check-in speed to ~3 seconds per student with duplicate-scan prevention and searchable instructor attendance logs.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h5 class="font-display font-bold text-base">Face Tracking</h5>
+                  <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold">Python &bull; OpenCV &bull; MediaPipe</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Implemented real-time facial detection and continuous bounding-box tracking on live video feeds as a modular foundation for attendance and recognition workflows.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h5 class="font-display font-bold text-base">Inventory Management System</h5>
+                  <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400 font-semibold">PHP &bull; MySQL &bull; CRUD</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Developed a database-driven web application tracking product stock levels, sales transactions, and supplier records with automated low-stock alerts for small businesses.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: COVER LETTER -->
+        <div data-doc-panel="cover-letter" class="doc-panel hidden p-6 sm:p-10 max-w-3xl space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+          <div class="pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-coral-500/10 text-coral-600 dark:text-coral-400 font-mono text-xs font-bold">INTERNSHIP / OJT APPLICATION</span>
+              <h3 class="font-display text-xl font-bold mt-2">Software Engineering Internship Cover Letter</h3>
+            </div>
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">December 1, 2026</span>
+          </div>
+
+          <p class="font-semibold">Dear Hiring Manager / Engineering Team,</p>
+          <p>
+            I am writing to express my strong interest in a Software Engineering Internship or On-the-Job Training (OJT) opportunity with your team. I am currently a 3rd year Bachelor of Science in Information Technology student at <strong>Filamer Christian University</strong>, passionate about building practical software that solves everyday operational problems for schools and small businesses.
+          </p>
+          <p>
+            Through my academic coursework and independent projects, I have gained hands-on experience across full-stack web development, relational database design, and real-time computer vision. For instance, I built a <strong>QR Attendance System</strong> using PHP, MySQL, and JavaScript that streamlined student check-ins to roughly 3 seconds per student during a 40-student pilot test, eliminating manual paper sheets and duplicate entries. I also engineered a real-time <strong>Hand Tracking Particle Sphere Controller</strong> in Python using OpenCV, MediaPipe, and NumPy, achieving smooth ~30 FPS gesture recognition on a standard laptop webcam.
+          </p>
+          <p>
+            I enjoy turning ideas into reliable, working applications and documenting how they operate so teammates and users can adopt them easily. I am eager to contribute my skills in PHP, MySQL, Python, JavaScript, and Git while learning production engineering practices from your developers.
+          </p>
+          <p>
+            Thank you for considering my application. I would welcome the opportunity to discuss how I can support your upcoming projects.
+          </p>
+          <div class="pt-2">
+            <p class="font-bold">Sincerely,</p>
+            <p class="font-display font-bold text-lg text-indigo-600 dark:text-indigo-400">John Rey Elicana</p>
+            <p class="font-mono text-xs text-slate-500">elicanajohnrey05@gmail.com &bull; github.com/elicanajohnrey05-cloud</p>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: DEVELOPER GUIDE / SOP -->
+        <div data-doc-panel="sop-guide" class="doc-panel hidden p-6 sm:p-10 space-y-6">
+          <div class="pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-mono text-xs font-bold">STANDARD OPERATING PROCEDURE</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold mt-2">QR Attendance System: Developer Setup Guide v1.0</h3>
+            </div>
+            <span class="font-mono text-xs text-slate-500">Stack: XAMPP &bull; PHP &bull; MySQL &bull; HTML5 QR</span>
+          </div>
+
+          <!-- Step 1: Local Installation -->
+          <div class="space-y-2.5">
+            <h4 class="font-display font-bold text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-mono text-xs flex items-center justify-center">1</span>
+              <span>Local Installation &amp; Database Setup</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Clone the repository into your XAMPP <code class="font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-obsidian">htdocs</code> folder, start Apache &amp; MySQL, and import the schema:
+            </p>
+            <pre class="p-4 rounded-2xl bg-slate-950 text-cyan-300 font-mono text-xs overflow-x-auto leading-relaxed"><code>cd C:\xampp\htdocs
+git clone https://github.com/elicanajohnrey05-cloud/qr-attendance-system.git
+# 1. Start Apache and MySQL modules in XAMPP Control Panel
+# 2. Open http://localhost/phpmyadmin and create database: qr_attendance_db
+# 3. Import database/qr_attendance_db.sql and verify config/db.php credentials</code></pre>
+          </div>
+
+          <!-- Step 2: Daily Operation -->
+          <div class="space-y-2">
+            <h4 class="font-display font-bold text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-coral-500 text-white font-mono text-xs flex items-center justify-center">2</span>
+              <span>Daily Classroom Operation Workflow</span>
+            </h4>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+              <li><strong>Session Start:</strong> Instructor logs in, selects the active class section, and opens the live HTML5 QR Scanner station.</li>
+              <li><strong>Student Check-In:</strong> Students present their personal QR ID card to the webcam (~3s scan &amp; timestamp validation).</li>
+              <li><strong>Record Export:</strong> Instructor filters attendance logs by date/section and exports CSV/printable reports.</li>
+            </ul>
+          </div>
+
+          <!-- Step 3: Troubleshooting Table -->
+          <div class="space-y-2.5">
+            <h4 class="font-display font-bold text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-400 text-slate-950 font-mono text-xs flex items-center justify-center font-bold">3</span>
+              <span>Troubleshooting Reference Table</span>
+            </h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-offwhite dark:bg-obsidian font-mono text-xs uppercase text-slate-500">
+                  <tr>
+                    <th class="p-3.5">Symptom / Issue</th>
+                    <th class="p-3.5">Likely Cause</th>
+                    <th class="p-3.5">Resolution</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr>
+                    <td class="p-3.5 font-semibold">Webcam fails to initialize</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">Browser camera permission blocked or non-HTTPS host</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">Use <code class="font-mono">localhost</code> or HTTPS and allow camera access in browser site settings.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-semibold">Duplicate scan alert</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">Student already checked in for the active date/session</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">Expected safeguard; verify existing timestamp in the instructor log table.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-semibold">Database connection refused</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">MySQL service stopped or port mismatch in <code class="font-mono">db.php</code></td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">Restart MySQL in XAMPP and confirm host <code class="font-mono">127.0.0.1</code> and port <code class="font-mono">3306</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. GITHUB, LINKEDIN & GMAIL CONTACT SECTION + FOOTER
+         ===================================================================== -->
+    <footer id="contact" class="pt-8 pb-16 no-print">
+      <div class="relative rounded-[2rem] overflow-hidden bg-slate-900 dark:bg-carddark text-white p-8 sm:p-12 border border-slate-800 shadow-2xl">
+        <!-- Decorative Corner Glows -->
+        <div aria-hidden="true" class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-coral-500/25 blur-3xl"></div>
+        <div aria-hidden="true" class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/25 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 font-mono text-xs text-emerald-300">
+            <span>●</span>
+            <span>OPEN TO INTERNSHIPS &amp; OJT</span>
+          </span>
+
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+            Let&rsquo;s Work Together.
+          </h2>
+
+          <p class="max-w-xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed">
+            Reach out via GitHub, LinkedIn, or Gmail to discuss software engineering internships, OJT opportunities, or project collaborations.
+          </p>
+
+          <!-- 3-Column Interactive Contact Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 text-left">
+            
+            <!-- Card 1: GitHub -->
+            <div class="bento-card rounded-3xl bg-white/5 border border-white/15 hover:border-indigo-400/60 p-6 backdrop-blur-md shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 p-[2px]">
+                    <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-white">
+                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold">CODE &amp; REPOS</span>
+                </div>
+
+                <h3 class="font-display text-lg font-bold text-white">GitHub</h3>
+                <p class="font-mono text-xs text-slate-300 break-all mt-1">
+                  github.com/elicanajohnrey05-cloud
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2">
+                <a
+                  href="https://github.com/elicanajohnrey05-cloud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-xs shadow-md transition-all"
+                >
+                  <span>Visit GitHub</span>
+                  <span>&nearr;</span>
+                </a>
+                <button
+                  type="button"
+                  data-copy-text="https://github.com/elicanajohnrey05-cloud"
+                  data-copy-label="Copied GitHub URL!"
+                  class="copy-trigger inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-slate-950 text-white font-mono text-xs font-bold transition-all"
+                >
+                  Copy URL
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: LinkedIn -->
+            <div class="bento-card rounded-3xl bg-white/5 border border-white/15 hover:border-cyan-400/60 p-6 backdrop-blur-md shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 p-[2px]">
+                    <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-cyan-400">
+                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">NETWORK</span>
+                </div>
+
+                <h3 class="font-display text-lg font-bold text-white">LinkedIn</h3>
+                <p class="font-mono text-xs text-slate-300 break-all mt-1">
+                  linkedin.com/in/john-rey-elicana
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2">
+                <a
+                  href="https://www.linkedin.com/in/john-rey-elicana"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-display font-bold text-xs shadow-md transition-all"
+                >
+                  <span>Visit LinkedIn</span>
+                  <span>&nearr;</span>
+                </a>
+                <button
+                  type="button"
+                  data-copy-text="https://www.linkedin.com/in/john-rey-elicana"
+                  data-copy-label="Copied LinkedIn URL!"
+                  class="copy-trigger inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-slate-950 text-white font-mono text-xs font-bold transition-all"
+                >
+                  Copy URL
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Gmail -->
+            <div class="bento-card rounded-3xl bg-white/5 border border-white/15 hover:border-coral-400/60 p-6 backdrop-blur-md shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-coral-500 to-amber-400 p-[2px]">
+                    <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-coral-400">
+                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-coral-500/20 text-coral-300 font-mono text-[10px] font-bold">DIRECT INBOX</span>
+                </div>
+
+                <h3 class="font-display text-lg font-bold text-white">Gmail</h3>
+                <p class="font-mono text-xs text-slate-300 break-all mt-1">
+                  elicanajohnrey05@gmail.com
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2">
+                <a
+                  href="mailto:elicanajohnrey05@gmail.com"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:opacity-95 text-white font-display font-bold text-xs shadow-md transition-all"
+                >
+                  <span>Send Email</span>
+                  <span>&rarr;</span>
+                </a>
+                <button
+                  type="button"
+                  data-copy-text="elicanajohnrey05@gmail.com"
+                  data-copy-label="Copied Gmail address!"
+                  class="copy-trigger inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-white font-mono text-xs font-bold transition-all"
+                >
+                  Copy Email
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar with Quick Links & Copyright -->
+        <div class="relative z-10 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+          <p>&copy; 2026 John Rey Elicana &bull; Filamer Christian University</p>
+          <div class="flex flex-wrap items-center gap-5">
+            <a
+              href="https://github.com/elicanajohnrey05-cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-indigo-400 transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/john-rey-elicana"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-cyan-400 transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="mailto:elicanajohnrey05@gmail.com"
+              class="hover:text-coral-400 transition-colors"
+            >
+              Gmail
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =====================================================================
+       RICH INTERACTIVE PROJECT INSPECTION MODAL
+       ===================================================================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm overflow-y-auto no-print"
+  >
+    <div class="w-full max-w-2xl rounded-3xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl my-auto">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold mb-2">
+            Category
+          </span>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="modal-close"
+          type="button"
+          aria-label="Close project details modal"
+          class="p-2 rounded-xl bg-offwhite dark:bg-obsidian border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-coral-500 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Metrics Bar -->
+      <div id="modal-metrics" class="flex flex-wrap gap-2 mb-5"></div>
+
+      <!-- Case Study Sections -->
+      <div class="space-y-4 text-sm">
+        <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian border border-slate-200/70 dark:border-slate-800">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-coral-500 mb-1.5">01. The Problem</h4>
+          <p id="modal-problem" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian border border-slate-200/70 dark:border-slate-800">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">02. System Architecture &amp; Pipeline</h4>
+          <p id="modal-architecture" class="font-mono text-xs sm:text-sm text-slate-800 dark:text-cyan-300 bg-white dark:bg-carddark p-3 rounded-xl border border-slate-200/60 dark:border-slate-700"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian border border-slate-200/70 dark:border-slate-800">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">03. Individual Contributions</h4>
+            <ul id="modal-contributions" class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 list-disc list-inside"></ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-offwhite dark:bg-obsidian border border-slate-200/70 dark:border-slate-800">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">04. Results &amp; Testing</h4>
+            <ul id="modal-results" class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 list-disc list-inside"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+        <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        <button
+          id="modal-close-footer"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-coral-500 text-white font-mono text-xs font-bold hover:opacity-95 transition-opacity"
+        >
+          <span>Close Project</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-mono text-xs font-bold shadow-xl border border-slate-700 dark:border-slate-200 no-print"
+  >
+    <span>✅</span>
+    <span id="toast-text">Copied to clipboard!</span>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JS INTERACTIVITY
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dark / Light Theme Toggle
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('jre-portfolio-theme', isDark ? 'dark' : 'light');
+      });
+
+      // 3. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 4. Hero Focus Switcher Pill
+      const focuses = [
+        { emoji: '👁️', label: 'Focus: Computer Vision' },
+        { emoji: '🗄️', label: 'Focus: PHP & MySQL Web' },
+        { emoji: '🎨', label: 'Focus: UI/UX & Frontend' },
+        { emoji: '🚀', label: 'Status: Open to OJT' }
+      ];
+      let focusIdx = 0;
+      const accentBtn = document.getElementById('hero-accent-btn');
+      const accentEmoji = document.getElementById('accent-emoji');
+      const accentLabel = document.getElementById('accent-label');
+      accentBtn.addEventListener('click', () => {
+        focusIdx = (focusIdx + 1) % focuses.length;
+        accentEmoji.textContent = focuses[focusIdx].emoji;
+        accentLabel.textContent = focuses[focusIdx].label;
+      });
+
+      // 5. Filterable Skills Matrix (All, Proficient, Familiar, Learning)
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const skillItems = document.querySelectorAll('.skill-item');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+            b.classList.add('bg-offwhite', 'dark:bg-obsidian', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+          });
+          btn.classList.remove('bg-offwhite', 'dark:bg-obsidian', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+          skillItems.forEach((item) => {
+            const level = item.getAttribute('data-level');
+            if (filter === 'all' || level === filter) {
+              item.classList.remove('hidden');
+              item.classList.add('flex');
+            } else {
+              item.classList.add('hidden');
+              item.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      // 6. Technical Writing & Documents Tab Switcher
+      const docTabBtns = document.querySelectorAll('.doc-tab-btn');
+      const docPanels = document.querySelectorAll('.doc-panel');
+
+      function activateDocTab(targetTab) {
+        docTabBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-doc-tab') === targetTab;
+          btn.setAttribute('aria-selected', String(isMatch));
+          if (isMatch) {
+            btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+          } else {
+            btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+            btn.classList.add('text-slate-600', 'dark:text-slate-300');
+          }
+        });
+
+        docPanels.forEach((panel) => {
+          if (panel.getAttribute('data-doc-panel') === targetTab) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      docTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => activateDocTab(btn.getAttribute('data-doc-tab')));
+      });
+
+      // 7. Rich Project Inspection Modal Data & Handlers
+      const projectCatalog = {
+        'particle-sphere': {
+          category: 'PROJECT 01 · COMPUTER VISION',
+          title: 'Hand Tracking: Particle Sphere Controller',
+          metrics: ['⚡ ~30 FPS on standard webcam', '🖐️ 21 Landmarks tracked/hand'],
+          problem: 'Traditional 3D object manipulation relies heavily on mouse/keyboard inputs or specialized VR controllers, making touchless interactive demonstrations inaccessible on standard laptops.',
+          architecture: 'Webcam Feed (OpenCV) → MediaPipe Hands (21 3D Landmarks) → Gesture & Pinch Vector Math (NumPy) → Real-Time 3D Particle Sphere Renderer',
+          contributions: [
+            'Built low-latency webcam capture and frame preprocessing pipeline using OpenCV.',
+            'Mapped 21 MediaPipe hand landmarks to calculate pinch distance, hand spread, and rotational velocity.',
+            'Engineered 3D spherical coordinate transformations in NumPy for smooth particle expansion and orbit.'
+          ],
+          results: [
+            'Sustained ~30 FPS real-time performance on a standard built-in laptop webcam.',
+            'Accurate single-hand and two-hand gesture recognition under normal indoor lighting.'
+          ],
+          tags: ['Python', 'OpenCV', 'MediaPipe', 'NumPy']
+        },
+        'qr-attendance': {
+          category: 'PROJECT 02 · WEB & DATABASE',
+          title: 'QR Attendance System',
+          metrics: ['⏱️ ~3s Average check-in/student', '👥 40 Students in pilot test'],
+          problem: 'Paper attendance sheets consume valuable class time, suffer from illegible handwriting or proxy signatures, and require tedious manual compilation for instructors.',
+          architecture: 'Student QR ID → Browser HTML5 QR Scanner (JS) → PHP Validation API → MySQL Relational Attendance Logs → Instructor Dashboard',
+          contributions: [
+            'Designed normalized MySQL tables for students, class sections, sessions, and timestamped attendance logs.',
+            'Integrated client-side HTML5 QR scanning with instant audio/visual feedback and duplicate-scan prevention.',
+            'Built instructor filtering and CSV/printable report views for rapid attendance auditing.'
+          ],
+          results: [
+            'Reduced average student check-in time to ~3 seconds per scan during a 40-student pilot test.',
+            'Eliminated duplicate check-ins and manual transcription errors.'
+          ],
+          tags: ['PHP', 'MySQL', 'JavaScript', 'HTML5 QR Scanner']
+        },
+        'face-tracking': {
+          category: 'PROJECT 03 · COMPUTER VISION',
+          title: 'Face Tracking',
+          metrics: ['👁️ Real-time bounding-box lock', '🎥 Live webcam inference'],
+          problem: 'Automated attendance and access control prototypes need a lightweight, reliable way to detect and continuously follow human faces across live video frames before running recognition.',
+          architecture: 'Live Video Stream (OpenCV) → MediaPipe Face Detection → Confidence Filtering & Bounding-Box Overlay → Frame Coordinate Logger',
+          contributions: [
+            'Implemented real-time face detection and continuous tracking loops in Python using OpenCV and MediaPipe.',
+            'Added visual confidence indicators and smooth bounding-box overlays for live debugging.',
+            'Structured modular detection functions to serve as the front-end pipeline for future facial recognition.'
+          ],
+          results: [
+            'Maintained stable face lock across head tilts and moderate movement in live webcam feeds.',
+            'Verified low CPU overhead suitable for classroom laptop hardware.'
+          ],
+          tags: ['Python', 'OpenCV', 'MediaPipe']
+        },
+        'inventory-system': {
+          category: 'PROJECT 04 · WEB & DATABASE',
+          title: 'Inventory Management System',
+          metrics: ['📦 Real-time stock & sales CRUD', '⚠️ Automated low-stock alerts'],
+          problem: 'Small retail businesses relying on manual notebooks often lose track of fast-moving items, supplier restocks, and low-inventory thresholds until stockouts happen.',
+          architecture: 'Web UI (HTML/CSS/Bootstrap) → PHP Business Logic & CRUD Controllers → MySQL Inventory & Sales Database',
+          contributions: [
+            'Architected relational MySQL schemas linking products, categories, suppliers, and sales transactions.',
+            'Developed full CRUD workflows for stock-in, point-of-sale deductions, and supplier management.',
+            'Implemented automated dashboard threshold alerts highlighting items below minimum stock levels.'
+          ],
+          results: [
+            'Centralized product, supplier, and daily sales tracking into a single searchable web interface.',
+            'Prevented unexpected stockouts with immediate visual low-stock warning badges.'
+          ],
+          tags: ['PHP', 'MySQL', 'CRUD']
+        }
+      };
+
+      const modal = document.getElementById('project-modal');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalMetrics = document.getElementById('modal-metrics');
+      const modalProblem = document.getElementById('modal-problem');
+      const modalArchitecture = document.getElementById('modal-architecture');
+      const modalContributions = document.getElementById('modal-contributions');
+      const modalResults = document.getElementById('modal-results');
+      const modalTags = document.getElementById('modal-tags');
+      const modalClose = document.getElementById('modal-close');
+      const modalCloseFooter = document.getElementById('modal-close-footer');
+
+      function openProjectModal(projectId) {
+        const data = projectCatalog[projectId];
+        if (!data) return;
+
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalProblem.textContent = data.problem;
+        modalArchitecture.textContent = data.architecture;
+
+        modalMetrics.innerHTML = data.metrics
+          .map((m) => `<span class="px-3 py-1 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-semibold">${m}</span>`)
+          .join('');
+
+        modalContributions.innerHTML = data.contributions
+          .map((item) => `<li>${item}</li>`)
+          .join('');
+
+        modalResults.innerHTML = data.results
+          .map((item) => `<li>${item}</li>`)
+          .join('');
+
+        modalTags.innerHTML = data.tags
+          .map((tag) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">${tag}</span>`)
+          .join('');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.project-card').forEach((card) => {
+        const projectId = card.getAttribute('data-project-id');
+        card.addEventListener('click', () => openProjectModal(projectId));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectModal(projectId);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      if (modalCloseFooter) {
+        modalCloseFooter.addEventListener('click', closeModal);
+      }
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      // 8. One-Click Copy Triggers (GitHub, LinkedIn, Gmail) + Toast Notification
+      const copyTriggers = document.querySelectorAll('.copy-trigger');
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      copyTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy-text');
+          const label = btn.getAttribute('data-copy-label') || 'Copied to clipboard!';
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(label);
+          } catch (err) {
+            console.error('Copy failed:', err);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
